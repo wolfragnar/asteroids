@@ -18,7 +18,7 @@ def main():
 
     # add classes to groups
     Asteroid.containers = (asteroids, updatable, drawable)
-    AsteroidField.containers = (updatable)
+    AsteroidField.containers = (updatable,)
     Player.containers = (updatable, drawable)
 
     # create objects
@@ -26,6 +26,7 @@ def main():
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroid_field = AsteroidField()
     clock = pygame.time.Clock()
+    # create dt
     dt = 0
 
     # debug print
@@ -35,21 +36,25 @@ def main():
 
     while True:
         log_state()
+        # exit game
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        # screen background / refresh for new frame draw
         screen.fill("black")
+
+        # update things
+        updatable.update(dt)
+        # draw things
         for thing in drawable:
             thing.draw(screen)
 
-        updatable.update(dt)
-        # call last! updates display
+        # update display
         pygame.display.flip()
 
         # 60 fps
         dt = clock.tick(60) / 1000
-        # print(dt)
-
 
 
 if __name__ == "__main__":
