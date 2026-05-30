@@ -3,6 +3,9 @@ from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 
+from sys import exit
+from logger import log_event
+
 from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
 
@@ -35,6 +38,9 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
 
     while True:
+        # 60 fps / update time elapsed since last frame
+        dt = clock.tick(60) / 1000
+
         log_state()
         # exit game
         for event in pygame.event.get():
@@ -46,15 +52,20 @@ def main():
 
         # update things
         updatable.update(dt)
+
+        # check for collision -> game over
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print("Game over!")
+                exit()
+
         # draw things
         for thing in drawable:
             thing.draw(screen)
 
         # update display
         pygame.display.flip()
-
-        # 60 fps
-        dt = clock.tick(60) / 1000
 
 
 if __name__ == "__main__":
