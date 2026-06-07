@@ -2,6 +2,7 @@ import pygame
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 from sys import exit
 from logger import log_event
@@ -18,11 +19,13 @@ def main():
     asteroids = pygame.sprite.Group()   
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # add classes to groups
-    Asteroid.containers = (asteroids, updatable, drawable)
+    Asteroid.containers = (asteroids, drawable, updatable)
     AsteroidField.containers = (updatable,)
-    Player.containers = (updatable, drawable)
+    Player.containers = (drawable, updatable)
+    Shot.containers = (shots, drawable, updatable)
 
     # create objects
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
